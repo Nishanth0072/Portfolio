@@ -4,7 +4,7 @@
  */
 window.PORTFOLIO_DATA = {
   name: "Suwin J",
-  subtitle: "B.E. AI & ML · Muthayammal Engineering College",
+  subtitle: "Artificial Intelligence & Machine Learning",
   location: "Rasipuram, Tamil Nadu",
   email: "suwinjayaseelan12@gmail.com",
   portrait: "assets/suwin-portrait.png",

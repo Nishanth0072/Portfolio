@@ -69,7 +69,7 @@
             <p class="project-desc">${esc(p.description)}</p>
           </div>
           <div class="project-meta">
-            ${p.isTemplate ? `<span class="pill">Template</span><br>` : ""}
+            ${p.isTemplate ? `<span class="pill">Template</span>` : ""}
             <span>${esc(p.stack)}</span>
           </div>
         </article>`;

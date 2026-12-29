@@ -7,18 +7,21 @@
   <meta name="description" content="Portfolio of Suwin J, B.E. Artificial Intelligence &amp; Machine Learning student at Muthayammal Engineering College." />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#FFFFFF" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23245560'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23FFFFFF'%3ESJ%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231E5F6E'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23FFFFFF'%3ESJ%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="#top" id="brand-name">Suwin J</a>
+      <a class="brand" href="#top">
+        <span class="brand-badge" aria-hidden="true">SJ</span>
+        <span id="brand-name">Suwin J</span>
+      </a>
 
       <nav class="nav" aria-label="Primary">
         <a href="#about">About</a>
@@ -33,8 +36,12 @@
     <!-- Hero -->
     <section class="hero">
       <div class="hero-text">
+        <span class="hero-pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span>B.E. AI &amp; ML · Muthayammal Engineering College</span>
+        </span>
         <h1 class="name" id="hero-name">Suwin J</h1>
-        <p class="subtitle" id="hero-subtitle">B.E. AI &amp; ML · Muthayammal Engineering College</p>
+        <p class="subtitle" id="hero-subtitle">Artificial Intelligence &amp; Machine Learning</p>
         <p class="intro" id="hero-intro"></p>
 
         <div class="actions">
@@ -45,48 +52,89 @@
         <div class="social-row" id="social-links" hidden></div>
       </div>
 
-      <div class="photo-frame">
-        <img id="hero-photo" src="assets/suwin-portrait.png" alt="Portrait of Suwin J" width="960" height="1113" />
+      <div class="photo-wrap">
+        <div class="photo-accent" aria-hidden="true"></div>
+        <div class="photo-frame">
+          <img id="hero-photo" src="assets/suwin-portrait.png" alt="Portrait of Suwin J" width="960" height="1113" />
+        </div>
       </div>
     </section>
 
     <!-- About -->
     <section class="section" id="about">
-      <h2 class="section-label">About</h2>
-      <div class="about-body" id="about-text"></div>
-      <ul class="skills" id="skills-list" aria-label="Areas of focus"></ul>
+      <div class="section-grid">
+        <div class="section-aside">
+          <h2 class="section-label">About</h2>
+          <span class="label-bar" aria-hidden="true"></span>
+        </div>
+
+        <div class="section-content">
+          <div class="about-body" id="about-text"></div>
+          <ul class="skills" id="skills-list" aria-label="Areas of focus"></ul>
+        </div>
+      </div>
     </section>
 
     <!-- Projects -->
     <section class="section" id="projects">
-      <div class="section-head">
-        <h2 class="section-label">Projects</h2>
-        <span class="note" id="template-note" hidden>Starter templates — replace in <code>data.js</code></span>
+      <div class="section-grid">
+        <div class="section-aside">
+          <h2 class="section-label">Projects</h2>
+          <span class="label-bar bar-warm" aria-hidden="true"></span>
+          <p class="aside-note" id="template-note" hidden>Starter templates — replace in <code>data.js</code></p>
+        </div>
+
+        <div class="section-content">
+          <div class="project-list" id="project-list"></div>
+        </div>
       </div>
-      <div class="project-list" id="project-list"></div>
     </section>
 
     <!-- Education -->
     <section class="section" id="education">
-      <h2 class="section-label">Education</h2>
-      <div class="edu-row">
-        <div>
-          <h3 class="edu-school" id="edu-institution">Muthayammal Engineering College</h3>
-          <p class="edu-degree" id="edu-degree">B.E. — Artificial Intelligence &amp; Machine Learning</p>
-          <p class="edu-loc" id="edu-location">Rasipuram, Namakkal, Tamil Nadu</p>
+      <div class="section-grid">
+        <div class="section-aside">
+          <h2 class="section-label">Education</h2>
+          <span class="label-bar" aria-hidden="true"></span>
         </div>
-        <span class="edu-meta" id="edu-meta" hidden></span>
+
+        <div class="section-content">
+          <div class="edu-card">
+            <div class="edu-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div class="edu-body">
+              <h3 class="edu-school" id="edu-institution">Muthayammal Engineering College</h3>
+              <p class="edu-degree" id="edu-degree">B.E. — Artificial Intelligence &amp; Machine Learning</p>
+              <p class="edu-loc" id="edu-location">Rasipuram, Namakkal, Tamil Nadu</p>
+            </div>
+            <span class="edu-meta" id="edu-meta" hidden></span>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section class="section contact" id="contact">
-      <h2 class="section-label">Contact</h2>
-      <p class="contact-line">Open to connecting about AI &amp; ML projects, learning, and opportunities.</p>
-      <a class="contact-email" id="contact-email" href="mailto:suwinjayaseelan12@gmail.com">suwinjayaseelan12@gmail.com</a>
-      <div class="actions">
-        <a class="btn btn-primary" id="contact-mailto" href="mailto:suwinjayaseelan12@gmail.com">Send email</a>
-        <button class="btn btn-secondary" id="contact-copy" type="button">Copy address</button>
+    <section class="section section-last" id="contact">
+      <div class="section-grid">
+        <div class="section-aside">
+          <h2 class="section-label">Contact</h2>
+          <span class="label-bar bar-warm" aria-hidden="true"></span>
+        </div>
+
+        <div class="section-content">
+          <div class="contact-card">
+            <p class="contact-line">Open to connecting about AI &amp; ML projects, learning, and opportunities.</p>
+            <a class="contact-email" id="contact-email" href="mailto:suwinjayaseelan12@gmail.com">suwinjayaseelan12@gmail.com</a>
+            <div class="actions">
+              <a class="btn btn-primary" id="contact-mailto" href="mailto:suwinjayaseelan12@gmail.com">Send email</a>
+              <button class="btn btn-secondary" id="contact-copy" type="button">Copy address</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -100,7 +148,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=3"></script>
-  <script src="script.js?v=3"></script>
+  <script src="data.js?v=4"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
