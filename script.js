@@ -1,11 +1,17 @@
 /**
- * Minimal portfolio script — Suwin J
+ * Minimal white-theme portfolio script — Suwin J
  */
 (function () {
   "use strict";
 
   const d = window.PORTFOLIO_DATA;
   if (!d) return;
+
+  // Clear any saved dark-mode preference from the earlier version
+  try {
+    localStorage.removeItem("suwin-theme");
+    localStorage.removeItem("suwin-portfolio-theme");
+  } catch (e) {}
 
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) =>
@@ -112,13 +118,4 @@
 
   $("#hero-copy").addEventListener("click", copyEmail);
   $("#contact-copy").addEventListener("click", copyEmail);
-
-  // Theme toggle
-  $("#theme-toggle").addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("suwin-theme", next); } catch {}
-    const m = $("#meta-theme");
-    if (m) m.setAttribute("content", next === "dark" ? "#0E171A" : "#F7F5F0");
-  });
 })();

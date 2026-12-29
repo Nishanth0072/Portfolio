@@ -1,31 +1,17 @@
-/* Simple, clean portfolio stylesheet for Suwin J */
+/* Clean, simple white-theme portfolio for Suwin J */
 
 :root {
-  --bg: #f7f5f0;
-  --surface: #ffffff;
-  --soft: #e6eded;
-  --frame-1: #dde6e6;
-  --frame-2: #c9d6d7;
-  --ink: #152428;
-  --muted: #526469;
-  --accent: #235661;
-  --accent-hover: #19424b;
-  --border: rgba(21, 36, 40, 0.12);
-  --radius: 20px;
-  --max-w: 780px;
-}
-
-[data-theme="dark"] {
-  --bg: #0e171a;
-  --surface: #152126;
-  --soft: #1b2c32;
-  --frame-1: #20363c;
-  --frame-2: #122126;
-  --ink: #eef2f1;
-  --muted: #9eb0b5;
-  --accent: #78bcc7;
-  --accent-hover: #96ccd5;
-  --border: rgba(238, 242, 241, 0.12);
+  color-scheme: light;
+  --bg: #ffffff;
+  --soft: #f3f4f6;
+  --frame: #f1f4f5;
+  --ink: #111827;
+  --muted: #4b5563;
+  --accent: #245560;
+  --accent-hover: #1a3f48;
+  --border: #e5e7eb;
+  --radius: 18px;
+  --max-w: 760px;
 }
 
 *,
@@ -36,17 +22,17 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--bg);
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 a {
@@ -62,7 +48,7 @@ button {
 
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.9em;
+  font-size: 0.88em;
   background: var(--soft);
   padding: 2px 6px;
   border-radius: 6px;
@@ -78,10 +64,11 @@ code {
 /* Header */
 .header {
   border-bottom: 1px solid var(--border);
+  background: var(--bg);
 }
 
 .header-inner {
-  height: 68px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -90,72 +77,55 @@ code {
 
 .brand {
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1rem;
   letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
 }
 
 .nav a {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--muted);
-  transition: color 0.2s ease;
+  transition: color 0.15s ease;
 }
 
 .nav a:hover {
   color: var(--ink);
 }
 
-.theme-btn {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.theme-btn:hover {
-  border-color: var(--accent);
-}
-
-.icon-sun { display: none; }
-[data-theme="dark"] .icon-moon { display: none; }
-[data-theme="dark"] .icon-sun { display: block; }
-
 /* Hero */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 230px;
+  grid-template-columns: minmax(0, 1fr) 220px;
   gap: 36px;
   align-items: center;
-  padding: 64px 0 56px;
+  padding: 60px 0 52px;
   border-bottom: 1px solid var(--border);
 }
 
 .name {
   margin: 0;
-  font-size: clamp(2.4rem, 5vw, 3.3rem);
+  font-size: clamp(2.3rem, 5vw, 3.1rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.035em;
+  color: var(--ink);
 }
 
 .subtitle {
   margin: 10px 0 0;
-  font-size: 1.02rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--accent);
 }
 
 .intro {
-  margin: 18px 0 0;
+  margin: 16px 0 0;
   color: var(--muted);
   max-width: 46ch;
 }
@@ -164,7 +134,7 @@ code {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 26px;
+  margin-top: 24px;
 }
 
 .btn {
@@ -173,23 +143,15 @@ code {
   justify-content: center;
   padding: 10px 18px;
   border-radius: 999px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
   border: 1px solid transparent;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.btn:hover {
-  transform: translateY(-1px);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .btn-primary {
   background: var(--accent);
-  color: #f7f5f0;
-}
-
-[data-theme="dark"] .btn-primary {
-  color: #0e171a;
+  color: #ffffff;
 }
 
 .btn-primary:hover {
@@ -197,14 +159,13 @@ code {
 }
 
 .btn-secondary {
-  background: transparent;
+  background: #ffffff;
   border-color: var(--border);
   color: var(--ink);
 }
 
 .btn-secondary:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: #9ca3af;
 }
 
 .social-row {
@@ -227,7 +188,7 @@ code {
   width: 100%;
   aspect-ratio: 4 / 4.55;
   border-radius: var(--radius);
-  background: linear-gradient(160deg, var(--frame-1), var(--frame-2));
+  background: var(--frame);
   border: 1px solid var(--border);
   overflow: hidden;
 }
@@ -245,7 +206,7 @@ code {
 
 /* Sections */
 .section {
-  padding: 48px 0;
+  padding: 44px 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -255,12 +216,12 @@ code {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px 16px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .section-label {
-  margin: 0 0 18px;
-  font-size: 0.82rem;
+  margin: 0 0 16px;
+  font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -288,7 +249,7 @@ code {
 
 .skills {
   list-style: none;
-  margin: 24px 0 0;
+  margin: 22px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -329,9 +290,9 @@ code {
 
 .project-title {
   margin: 0;
-  font-size: 1.06rem;
+  font-size: 1.04rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .project-title a:hover {
@@ -344,13 +305,13 @@ code {
   margin: 4px 0 0;
   font-size: 0.94rem;
   color: var(--muted);
-  max-width: 56ch;
+  max-width: 54ch;
 }
 
 .project-meta {
   flex-shrink: 0;
   text-align: right;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--muted);
 }
 
@@ -360,6 +321,7 @@ code {
   padding: 2px 8px;
   border-radius: 999px;
   border: 1px solid var(--border);
+  background: var(--bg);
   font-size: 0.72rem;
   color: var(--muted);
 }
@@ -375,8 +337,9 @@ code {
 
 .edu-school {
   margin: 0;
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   font-weight: 600;
+  color: var(--ink);
 }
 
 .edu-degree {
@@ -408,7 +371,7 @@ code {
 
 .contact-email {
   display: inline-block;
-  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  font-size: clamp(1.1rem, 2.5vw, 1.38rem);
   font-weight: 600;
   color: var(--ink);
   border-bottom: 1.5px solid var(--accent);
@@ -423,7 +386,7 @@ code {
 /* Footer */
 .footer {
   border-top: 1px solid var(--border);
-  padding: 22px 0 36px;
+  padding: 20px 0 36px;
   font-size: 0.86rem;
   color: var(--muted);
 }
@@ -450,7 +413,7 @@ code {
   padding: 9px 16px;
   border-radius: 999px;
   background: var(--ink);
-  color: var(--bg);
+  color: #ffffff;
   font-size: 0.86rem;
   font-weight: 500;
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -465,13 +428,13 @@ code {
 @media (max-width: 640px) {
   .hero {
     grid-template-columns: 1fr;
-    gap: 28px;
-    padding: 40px 0;
+    gap: 24px;
+    padding: 36px 0;
   }
 
   .photo-frame {
     order: -1;
-    max-width: 190px;
+    max-width: 170px;
   }
 
   .project-item {
