@@ -32,6 +32,8 @@
   $("#hero-mailto").href = `mailto:${d.email}`;
   $("#contact-mailto").href = `mailto:${d.email}`;
   $("#contact-email").href = `mailto:${d.email}`;
+  $("#contact-name").textContent = d.name;
+  $("#contact-role").textContent = `B.E. AI & ML · ${d.education.institution}`;
   $("#contact-email").textContent = d.email;
   $("#footer-copy").textContent = `© ${new Date().getFullYear()} ${d.name}`;
 
