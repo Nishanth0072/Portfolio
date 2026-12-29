@@ -3,31 +3,23 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Suwin J — B.E. AI &amp; ML Portfolio</title>
-  <meta name="description" content="Portfolio of Suwin J, B.E. Artificial Intelligence &amp; Machine Learning student at Muthayammal Engineering College, Rasipuram, Tamil Nadu." />
-  <meta name="theme-color" content="#F6F4EF" id="meta-theme-color" />
-  <meta property="og:title" content="Suwin J — B.E. AI &amp; ML Portfolio" />
-  <meta property="og:description" content="Artificial Intelligence &amp; Machine Learning undergraduate at Muthayammal Engineering College." />
-  <meta property="og:type" content="website" />
+  <title>Suwin J — B.E. AI &amp; ML</title>
+  <meta name="description" content="Portfolio of Suwin J, B.E. Artificial Intelligence &amp; Machine Learning student at Muthayammal Engineering College." />
+  <meta name="theme-color" content="#F7F5F0" id="meta-theme" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23235661'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23F7F5F0'%3ESJ%3C/text%3E%3C/svg%3E" />
 
-  <!-- Minimal inline SVG monogram favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F5B66'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23F6F4EF'%3ESJ%3C/text%3E%3C/svg%3E" />
-
-  <!-- Google Fonts with graceful system fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Prevent theme flash before first paint -->
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('suwin-portfolio-theme');
-        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = saved || (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-        var meta = document.getElementById('meta-theme-color');
-        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0C1518' : '#F6F4EF');
+        var t = localStorage.getItem('suwin-theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        var m = document.getElementById('meta-theme');
+        if (m) m.setAttribute('content', t === 'dark' ? '#0E171A' : '#F7F5F0');
       } catch (e) {}
     })();
   </script>
@@ -35,339 +27,97 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <!-- Top Navigation -->
-  <header class="site-header" id="site-header">
+  <header class="header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Suwin J Home">
-        <span class="brand-mark" id="brand-monogram" aria-hidden="true">SJ</span>
-        <span class="brand-name" id="brand-name">Suwin J</span>
-      </a>
+      <a class="brand" href="#top" id="brand-name">Suwin J</a>
 
-      <nav class="site-nav" aria-label="Primary navigation">
+      <nav class="nav" aria-label="Primary">
         <a href="#about">About</a>
-        <a href="#focus">Focus</a>
         <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme" title="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
         </button>
-
-        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h12"></path>
-          </svg>
-          <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-drawer" id="mobile-drawer" hidden>
-      <nav aria-label="Mobile navigation">
-        <a href="#about">About</a>
-        <a href="#focus">Focus</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main id="main">
-    <!-- Hero Section -->
-    <section class="hero" id="top">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="eyebrow" id="hero-eyebrow">
-              <span class="eyebrow-dot" aria-hidden="true"></span>
-              <span id="hero-eyebrow-text">B.E. AI &amp; ML · Muthayammal Engineering College</span>
-            </div>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1 class="name" id="hero-name">Suwin J</h1>
+        <p class="subtitle" id="hero-subtitle">B.E. AI &amp; ML · Muthayammal Engineering College</p>
+        <p class="intro" id="hero-intro"></p>
 
-            <h1 class="hero-name" id="hero-name">Suwin J</h1>
-
-            <p class="hero-tagline">
-              <span class="tagline-accent" id="hero-headline-accent">Designing practical systems</span>
-              <span id="hero-headline-rest">with machine learning &amp; clean code.</span>
-            </p>
-
-            <p class="hero-lead" id="hero-lead">
-              Undergraduate in Artificial Intelligence &amp; Machine Learning at Muthayammal Engineering College, focused on data-driven modeling, neural networks, and turning AI concepts into reliable, readable software.
-            </p>
-
-            <div class="hero-cta-row">
-              <a class="btn btn-primary" href="#contact">
-                <span>Get in touch</span>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6"></path>
-                </svg>
-              </a>
-              <a class="btn btn-secondary" href="#projects">Explore work</a>
-            </div>
-
-            <div class="hero-utility-row">
-              <button class="email-pill" id="hero-copy-email" type="button" title="Copy email address">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                </svg>
-                <span id="hero-email-text">suwinjayaseelan12@gmail.com</span>
-                <span class="copy-hint" aria-hidden="true">Copy</span>
-              </button>
-
-              <div class="social-links" id="hero-social-links" aria-label="External profiles" hidden></div>
-            </div>
-          </div>
-
-          <!-- Editorial Portrait Stage -->
-          <div class="hero-visual" aria-label="Portrait frame">
-            <div class="portrait-stage" id="portrait-stage">
-              <canvas class="portrait-canvas" id="vector-canvas" aria-hidden="true"></canvas>
-
-              <!-- Subtle corner architectural ticks -->
-              <span class="reg-tick reg-tl" aria-hidden="true"></span>
-              <span class="reg-tick reg-tr" aria-hidden="true"></span>
-              <span class="reg-tick reg-bl" aria-hidden="true"></span>
-              <span class="reg-tick reg-br" aria-hidden="true"></span>
-
-              <div class="stage-tag stage-tag-top" aria-hidden="true">
-                <span class="stage-tag-mono">AI &amp; ML</span>
-                <span class="stage-tag-sub">B.E. Track</span>
-              </div>
-
-              <div class="stage-tag stage-tag-bottom" aria-hidden="true">
-                <span class="stage-tag-dot"></span>
-                <span>MEC · Rasipuram</span>
-              </div>
-
-              <img
-                id="hero-portrait"
-                class="portrait-img"
-                src="assets/suwin-portrait.png"
-                alt="Portrait of Suwin J"
-                width="960"
-                height="1113"
-                decoding="async"
-                fetchpriority="high"
-              />
-            </div>
-          </div>
+        <div class="actions">
+          <a class="btn btn-primary" id="hero-mailto" href="mailto:suwinjayaseelan12@gmail.com">Email me</a>
+          <button class="btn btn-secondary" id="hero-copy" type="button">Copy email</button>
         </div>
 
-        <!-- Factual Metadata Strip -->
-        <dl class="hero-meta-strip" id="hero-meta-strip">
-          <div class="meta-item">
-            <dt>Discipline</dt>
-            <dd id="meta-discipline">Artificial Intelligence &amp; ML</dd>
-          </div>
-          <div class="meta-item">
-            <dt>Institution</dt>
-            <dd id="meta-institution">Muthayammal Engineering College</dd>
-          </div>
-          <div class="meta-item">
-            <dt>Location</dt>
-            <dd id="meta-location">Rasipuram, Tamil Nadu</dd>
-          </div>
-          <div class="meta-item">
-            <dt>Direct Email</dt>
-            <dd><a id="meta-email" href="mailto:suwinjayaseelan12@gmail.com">suwinjayaseelan12@gmail.com</a></dd>
-          </div>
-        </dl>
+        <div class="social-row" id="social-links" hidden></div>
+      </div>
+
+      <div class="photo-frame">
+        <img id="hero-photo" src="assets/suwin-portrait.png" alt="Portrait of Suwin J" width="960" height="1113" />
       </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About -->
     <section class="section" id="about">
-      <div class="container section-grid">
-        <div class="section-rail reveal">
-          <p class="section-index">01 / About</p>
-          <h2 class="section-title">Grounded in fundamentals, curious about what works.</h2>
-          <span class="rail-accent" aria-hidden="true"></span>
-        </div>
-
-        <div class="section-body reveal">
-          <div class="prose" id="about-paragraphs"></div>
-          <div class="facts-grid" id="about-facts"></div>
-        </div>
-      </div>
+      <h2 class="section-label">About</h2>
+      <div class="about-body" id="about-text"></div>
+      <ul class="skills" id="skills-list" aria-label="Areas of focus"></ul>
     </section>
 
-    <!-- Core Focus Areas -->
-    <section class="section section-tinted" id="focus">
-      <div class="container">
-        <div class="section-header-row reveal">
-          <div>
-            <p class="section-index">02 / Focus Areas</p>
-            <h2 class="section-title">Where I spend my engineering hours.</h2>
-          </div>
-          <p class="section-header-note">Select any domain to jump straight to matching project blueprints below.</p>
-        </div>
-
-        <div class="focus-grid" id="focus-grid"></div>
-      </div>
-    </section>
-
-    <!-- Projects / Blueprints -->
+    <!-- Projects -->
     <section class="section" id="projects">
-      <div class="container">
-        <div class="section-header-row reveal">
-          <div>
-            <p class="section-index">03 / Selected Work</p>
-            <h2 class="section-title" id="projects-heading">Projects &amp; Lab Blueprints</h2>
-          </div>
+      <div class="section-head">
+        <h2 class="section-label">Projects</h2>
+        <span class="note" id="template-note" hidden>Starter templates — replace in <code>data.js</code></span>
+      </div>
+      <div class="project-list" id="project-list"></div>
+    </section>
 
-          <div class="filter-tabs" id="project-filters" role="tablist" aria-label="Filter projects by domain"></div>
+    <!-- Education -->
+    <section class="section" id="education">
+      <h2 class="section-label">Education</h2>
+      <div class="edu-row">
+        <div>
+          <h3 class="edu-school" id="edu-institution">Muthayammal Engineering College</h3>
+          <p class="edu-degree" id="edu-degree">B.E. — Artificial Intelligence &amp; Machine Learning</p>
+          <p class="edu-loc" id="edu-location">Rasipuram, Namakkal, Tamil Nadu</p>
         </div>
-
-        <div class="blueprint-notice reveal" id="blueprint-notice" hidden>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M12 16v-4M12 8h.01"></path>
-          </svg>
-          <span>
-            Showing editable starter AI/ML project blueprints. Replace each entry in <code>data.js</code> and set <code>isTemplate: false</code> to publish your own work—this notice hides automatically.
-          </span>
-        </div>
-
-        <div class="projects-grid" id="projects-grid"></div>
+        <span class="edu-meta" id="edu-meta" hidden></span>
       </div>
     </section>
 
-    <!-- Education & Milestones -->
-    <section class="section section-tinted" id="education">
-      <div class="container section-grid">
-        <div class="section-rail reveal">
-          <p class="section-index">04 / Education</p>
-          <h2 class="section-title">Academic foundation.</h2>
-          <span class="rail-accent" aria-hidden="true"></span>
-        </div>
-
-        <div class="section-body reveal">
-          <article class="edu-card" id="edu-card"></article>
-
-          <div class="milestones-wrap" id="milestones-wrap" hidden>
-            <h3 class="sub-heading">Milestones &amp; Certifications</h3>
-            <ol class="milestones-list" id="milestones-list"></ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section contact-section" id="contact">
-      <div class="container">
-        <div class="contact-panel reveal">
-          <div class="contact-left">
-            <p class="section-index index-light">05 / Contact</p>
-            <h2 class="contact-heading" id="contact-heading">Let’s build something thoughtful together.</h2>
-            <p class="contact-sub" id="contact-sub">
-              Reach out for AI &amp; ML project collaborations, internships, hackathon teams, or technical conversations.
-            </p>
-
-            <div class="contact-direct">
-              <span class="contact-label">Direct email</span>
-              <a class="contact-email-link" id="contact-email-link" href="mailto:suwinjayaseelan12@gmail.com">
-                suwinjayaseelan12@gmail.com
-              </a>
-              <div class="contact-actions">
-                <a class="btn btn-light" id="contact-mailto-btn" href="mailto:suwinjayaseelan12@gmail.com">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                  </svg>
-                  <span>Send email</span>
-                </a>
-                <button class="btn btn-ghost-light" id="contact-copy-email" type="button">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  <span>Copy address</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="social-links social-links-light" id="contact-social-links" aria-label="External profiles" hidden></div>
-          </div>
-
-          <form class="contact-form" id="contact-form" novalidate>
-            <p class="form-title">Compose a quick note</p>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="sender-name">Your name</label>
-                <input id="sender-name" name="name" type="text" placeholder="Jane Doe" autocomplete="name" required />
-              </div>
-              <div class="field">
-                <label for="sender-email">Your email</label>
-                <input id="sender-email" name="email" type="email" placeholder="jane@example.com" autocomplete="email" required />
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="sender-topic">Topic</label>
-              <select id="sender-topic" name="topic"></select>
-            </div>
-
-            <div class="field">
-              <label for="sender-message">Message</label>
-              <textarea id="sender-message" name="message" rows="4" placeholder="Hi Suwin, I’d like to talk about..." required></textarea>
-            </div>
-
-            <button class="btn btn-warm btn-full" type="submit">
-              <span>Open draft in email app</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
-              </svg>
-            </button>
-            <p class="form-note">Opens your default email client pre-filled—no third-party tracking or form servers.</p>
-          </form>
-        </div>
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <h2 class="section-label">Contact</h2>
+      <p class="contact-line">Open to connecting about AI &amp; ML projects, learning, and opportunities.</p>
+      <a class="contact-email" id="contact-email" href="mailto:suwinjayaseelan12@gmail.com">suwinjayaseelan12@gmail.com</a>
+      <div class="actions">
+        <a class="btn btn-primary" id="contact-mailto" href="mailto:suwinjayaseelan12@gmail.com">Send email</a>
+        <button class="btn btn-secondary" id="contact-copy" type="button">Copy address</button>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
+  <footer class="footer">
     <div class="container footer-inner">
-      <p class="footer-copy" id="footer-copy">© 2026 Suwin J · B.E. AI &amp; ML, Muthayammal Engineering College</p>
-      <div class="footer-links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#top" class="back-top">Back to top ↑</a>
-      </div>
+      <span id="footer-copy">© 2026 Suwin J</span>
+      <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 
-  <!-- Case Study Modal / Drawer -->
-  <div class="modal-backdrop" id="project-modal" hidden>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
-      <button class="modal-close" id="modal-close" type="button" aria-label="Close project details">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18"></path>
-        </svg>
-      </button>
-      <div id="modal-content"></div>
-    </div>
-  </div>
-
-  <!-- Toast Feedback -->
-  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
   <script src="script.js"></script>
