@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
   cgpa: "",      // e.g., "8.6 / 10"
   links: {
     github: "",    // e.g., "https://github.com/your-username"
-    linkedin: "",  // e.g., "https://linkedin.com/in/your-handle"
+    linkedin: "https://www.linkedin.com/in/suwin-jayaseelan-440685338/",
     resume: ""     // e.g., "assets/Suwin_J_Resume.pdf"
   },
 

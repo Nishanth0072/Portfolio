@@ -11,7 +11,7 @@
   try {
     localStorage.removeItem("suwin-theme");
     localStorage.removeItem("suwin-portfolio-theme");
-  } catch (e) {}
+  } catch (e) { }
 
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) =>
@@ -59,6 +59,21 @@
     heroPhoneLink.hidden = true;
     contactPhoneRow.hidden = true;
     contactTel.hidden = true;
+  }
+
+  // LinkedIn contact row
+  const linkedinUrl = String(d.links && d.links.linkedin || "").trim();
+  const linkedinRow = $("#contact-linkedin-row");
+  if (linkedinUrl) {
+    const label = linkedinUrl
+      .replace(/^https?:\/\/(www\.)?/i, "")
+      .replace(/\/+$/, "");
+    $("#contact-linkedin").href = linkedinUrl;
+    $("#contact-linkedin").textContent = label;
+    $("#contact-linkedin-btn").href = linkedinUrl;
+    linkedinRow.hidden = false;
+  } else {
+    linkedinRow.hidden = true;
   }
 
   // Optional links

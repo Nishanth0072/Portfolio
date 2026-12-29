@@ -667,6 +667,12 @@ code {
   border: 1px solid var(--warm-border);
 }
 
+.contact-icon-linkedin {
+  background: var(--sky-soft);
+  color: var(--sky-ink);
+  border: 1px solid #cde0f5;
+}
+
 .contact-info {
   min-width: 0;
   display: flex;
@@ -697,6 +703,9 @@ code {
 }
 
 .btn-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid var(--border);
