@@ -81,8 +81,6 @@
   $("#skills-list").innerHTML = d.skills.map((s) => `<li>${esc(s)}</li>`).join("");
 
   // Projects
-  const hasTemplate = d.projects.some((p) => p.isTemplate);
-  $("#template-note").hidden = !hasTemplate;
   $("#project-list").innerHTML = d.projects
     .map((p) => {
       const titleHtml = p.url
