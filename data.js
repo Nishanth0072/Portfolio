@@ -7,6 +7,7 @@ window.PORTFOLIO_DATA = {
   subtitle: "Artificial Intelligence & Machine Learning",
   location: "Rasipuram, Tamil Nadu",
   email: "suwinjayaseelan12@gmail.com",
+  phone: "8610560188",
   portrait: "assets/suwin-portrait.png",
   intro:
     "Undergraduate studying Artificial Intelligence & Machine Learning, focused on building practical, readable software with Python and data-driven models.",

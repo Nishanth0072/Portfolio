@@ -35,6 +35,30 @@
   $("#contact-email").textContent = d.email;
   $("#footer-copy").textContent = `© ${new Date().getFullYear()} ${d.name}`;
 
+  // Phone contact
+  const rawPhone = String(d.phone || "").trim();
+  const digits = rawPhone.replace(/\D/g, "");
+  const telHref = rawPhone
+    ? `tel:${rawPhone.startsWith("+") ? "+" + digits : digits.length === 10 ? "+91" + digits : digits}`
+    : "";
+  const heroPhoneLink = $("#hero-phone-link");
+  const contactPhoneRow = $("#contact-phone-row");
+  const contactTel = $("#contact-tel");
+  if (rawPhone) {
+    $("#hero-phone").textContent = rawPhone;
+    heroPhoneLink.href = telHref;
+    $("#contact-phone").textContent = rawPhone;
+    $("#contact-phone").href = telHref;
+    contactTel.href = telHref;
+    heroPhoneLink.hidden = false;
+    contactPhoneRow.hidden = false;
+    contactTel.hidden = false;
+  } else {
+    heroPhoneLink.hidden = true;
+    contactPhoneRow.hidden = true;
+    contactTel.hidden = true;
+  }
+
   // Optional links
   const linkLabels = [
     ["github", "GitHub"],
@@ -96,13 +120,13 @@
     timer = setTimeout(() => el.classList.remove("show"), 2200);
   }
 
-  async function copyEmail() {
+  async function copyText(text) {
     try {
       if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(d.email);
+        await navigator.clipboard.writeText(text);
       } else {
         const ta = document.createElement("textarea");
-        ta.value = d.email;
+        ta.value = text;
         ta.style.position = "fixed";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
@@ -110,12 +134,13 @@
         document.execCommand("copy");
         document.body.removeChild(ta);
       }
-      showToast(`Copied ${d.email}`);
+      showToast(`Copied ${text}`);
     } catch {
-      showToast(d.email);
+      showToast(text);
     }
   }
 
-  $("#hero-copy").addEventListener("click", copyEmail);
-  $("#contact-copy").addEventListener("click", copyEmail);
+  $("#hero-copy").addEventListener("click", () => copyText(d.email));
+  $("#contact-copy").addEventListener("click", () => copyText(d.email));
+  $("#contact-copy-phone").addEventListener("click", () => copyText(rawPhone));
 })();
