@@ -61,20 +61,22 @@
     contactTel.hidden = true;
   }
 
-  // LinkedIn contact row
-  const linkedinUrl = String(d.links && d.links.linkedin || "").trim();
-  const linkedinRow = $("#contact-linkedin-row");
-  if (linkedinUrl) {
-    const label = linkedinUrl
-      .replace(/^https?:\/\/(www\.)?/i, "")
-      .replace(/\/+$/, "");
-    $("#contact-linkedin").href = linkedinUrl;
-    $("#contact-linkedin").textContent = label;
-    $("#contact-linkedin-btn").href = linkedinUrl;
-    linkedinRow.hidden = false;
-  } else {
-    linkedinRow.hidden = true;
-  }
+  // LinkedIn & GitHub contact rows
+  const bindProfileRow = (urlRaw, rowId, linkId, btnId) => {
+    const url = String(urlRaw || "").trim();
+    const row = $(rowId);
+    if (url) {
+      const label = url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/+$/, "");
+      $(linkId).href = url;
+      $(linkId).textContent = label;
+      $(btnId).href = url;
+      row.hidden = false;
+    } else {
+      row.hidden = true;
+    }
+  };
+  bindProfileRow(d.links && d.links.linkedin, "#contact-linkedin-row", "#contact-linkedin", "#contact-linkedin-btn");
+  bindProfileRow(d.links && d.links.github, "#contact-github-row", "#contact-github", "#contact-github-btn");
 
   // Optional links
   const linkLabels = [

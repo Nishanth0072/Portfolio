@@ -16,7 +16,7 @@ window.PORTFOLIO_DATA = {
   batch: "",     // e.g., "2023 – 2027"
   cgpa: "",      // e.g., "8.6 / 10"
   links: {
-    github: "",    // e.g., "https://github.com/your-username"
+    github: "https://github.com/suwinjayaseelan12-design",
     linkedin: "https://www.linkedin.com/in/suwin-jayaseelan-440685338/",
     resume: ""     // e.g., "assets/Suwin_J_Resume.pdf"
   },

@@ -673,6 +673,12 @@ code {
   border: 1px solid #cde0f5;
 }
 
+.contact-icon-github {
+  background: #f3f4f6;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
+}
+
 .contact-info {
   min-width: 0;
   display: flex;
